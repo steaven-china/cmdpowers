@@ -55,8 +55,8 @@ function Get-MatchesFromApi {
     $encoded = [System.Web.HttpUtility]::UrlEncode($Term)
     # Try CN region first, then US as fallback
     $urls = @(
-        "https://store.steampowered.com/api/storesearch/?term=$encoded&l=english&cc=CN",
-        "https://store.steampowered.com/api/storesearch/?term=$encoded&l=english&cc=US"
+        "https://store.steampowered.com/api/storesearch/?term=$encoded&l=english&cc=CN&use_search_spellcheck=1",
+        "https://store.steampowered.com/api/storesearch/?term=$encoded&l=english&cc=US&use_search_spellcheck=1"
     )
     foreach ($url in $urls) {
         try {
@@ -210,5 +210,6 @@ if ($GameName) {
             Write-Host "No matching game found for '$inputName'."
         }
     }
+    Clear-Host
     exit 0
 }
